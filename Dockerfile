@@ -6,7 +6,19 @@ COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
+# essentially this was made like this:
+#COPY . . m but this is to avoide
+ 
+#It should be smtg like this :
+#making the image light and not coppying unecessary stuff
+COPY /app ./app/  
+
+#  Create a dedicated non-root user
+RUN useradd --system --create-home --uid 10001 appuser \
+    && chown -R appuser:appuser /app
+
+# Run the application without root privileges
+USER appuser
 
 EXPOSE 8000
 

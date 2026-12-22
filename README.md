@@ -66,7 +66,9 @@ curl -X POST localhost:8000/tasks \
 
 curl "localhost:8000/tasks?status=PENDING"
 curl -X POST localhost:8000/tasks/<id>/complete
-```
+
+curl -X GET localhost:8000/tasks | jq # to list all the available tasks
+ ```
 
 ## Layout
 
